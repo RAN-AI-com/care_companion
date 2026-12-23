@@ -23,6 +23,16 @@ class MessageRole(StrEnum):
     assistant = "assistant"
 
 
+class AiErrorCode(StrEnum):
+    modelUnavailable = "AI_MODEL_UNAVAILABLE"
+    keyRejected = "AI_KEY_REJECTED"
+    limitReached = "AI_LIMIT_REACHED"
+    conversationNotFound = "AI_CONVERSATION_NOT_FOUND"
+    promptMissing = "AI_PROMPT_MISSING"
+    emptyReply = "AI_EMPTY_REPLY"
+    timeout = "AI_TIMEOUT"
+
+
 class ActionType(IntEnum):
     Created = 1
     Updated = 2
