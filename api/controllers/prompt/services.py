@@ -43,7 +43,7 @@ def retrieve(tenant_id, query):
         vector = embeddings.embed([query])[0]
     except EmbeddingError as error:
         raise build_error(
-            messages["documentsUnavailable"], HttpStatus.badGateway, error
+            messages["documentsUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     best = embeddings.rank(
@@ -170,7 +170,7 @@ def _embed_all(texts):
         vectors = embeddings.embed(flat)
     except EmbeddingError as error:
         raise build_error(
-            messages["documentsUnavailable"], HttpStatus.badGateway, error
+            messages["documentsUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     out, cursor = [], 0
@@ -202,7 +202,7 @@ def _upload_all(uploads):
             _discard(key)
 
         raise build_error(
-            messages["storageUnavailable"], HttpStatus.badGateway, error
+            messages["storageUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     return keys

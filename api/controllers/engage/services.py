@@ -39,12 +39,12 @@ def send_message(body):
         answer = ask_openai(prompt, conv_id, text)
     except AssistantError as error:
         raise build_error(
-            messages["assistantUnavailable"], HttpStatus.badGateway, error
+            messages["assistantUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     if not answer:
         raise build_error(
-            messages["emptyAssistantReply"], HttpStatus.badGateway
+            messages["emptyAssistantReply"], HttpStatus.serviceUnavailable
         )
 
     return record_turn(conv_id, text, answer)
@@ -89,7 +89,7 @@ def search_query(conv_id, text):
         earlier = [message.text for message in dal.find_messages(conv_id)]
     except Exception as error:
         raise build_error(
-            messages["transcriptUnavailable"], HttpStatus.badGateway, error
+            messages["transcriptUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     return "\n".join([*earlier, text][-QUERY_TURNS:])
@@ -101,7 +101,7 @@ def record_turn(conv_id, text, answer):
         dal.create_message(conv_id, MessageRole.assistant, answer)
     except Exception as error:
         raise build_error(
-            messages["turnNotStored"], HttpStatus.badGateway, error
+            messages["turnNotStored"], HttpStatus.serviceUnavailable, error
         ) from error
 
     return EngageMessageResponseSerializer(
@@ -170,7 +170,7 @@ def retrieve(tenant_id, query):
         vector = embeddings.embed([query])[0]
     except EmbeddingError as error:
         raise build_error(
-            messages["documentsUnavailable"], HttpStatus.badGateway, error
+            messages["documentsUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     best = embeddings.rank(
@@ -297,7 +297,7 @@ def _embed_all(texts):
         vectors = embeddings.embed(flat)
     except EmbeddingError as error:
         raise build_error(
-            messages["documentsUnavailable"], HttpStatus.badGateway, error
+            messages["documentsUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     out, cursor = [], 0
@@ -329,7 +329,7 @@ def _upload_all(uploads):
             _discard(key)
 
         raise build_error(
-            messages["storageUnavailable"], HttpStatus.badGateway, error
+            messages["storageUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     return keys
