@@ -45,7 +45,7 @@ class HttpStatus(IntEnum):
     badRequest = 400
     notFound = 404
     internalServerError = 500
-    badGateway = 502
+    # Not 502: Cloudflare replaces a 502 body, which hides our error_code.
     serviceUnavailable = 503
 
 

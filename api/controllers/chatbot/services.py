@@ -50,12 +50,12 @@ def send_message(body):
         answer = ask_openai(prompt, conv_id, text)
     except AssistantError as error:
         raise build_error(
-            messages["assistantUnavailable"], HttpStatus.badGateway, error
+            messages["assistantUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     if not answer:
         raise build_error(
-            messages["emptyAssistantReply"], HttpStatus.badGateway
+            messages["emptyAssistantReply"], HttpStatus.serviceUnavailable
         )
 
     return record_turn(conv_id, text, answer)
@@ -66,7 +66,7 @@ def record_turn(conv_id, text, answer):
         dal.create_message(conv_id, MessageRole.assistant, answer)
     except Exception as error:
         raise build_error(
-            messages["turnNotStored"], HttpStatus.badGateway, error
+            messages["turnNotStored"], HttpStatus.serviceUnavailable, error
         ) from error
 
     return ChatMessageResponseSerializer(
@@ -78,7 +78,7 @@ def search_query(conv_id, text):
         earlier = [message.text for message in dal.find_messages(conv_id)]
     except Exception as error:
         raise build_error(
-            messages["transcriptUnavailable"], HttpStatus.badGateway, error
+            messages["transcriptUnavailable"], HttpStatus.serviceUnavailable, error
         ) from error
 
     return "\n".join([*earlier, text][-QUERY_TURNS:])

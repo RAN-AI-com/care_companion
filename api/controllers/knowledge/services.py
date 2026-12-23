@@ -124,7 +124,7 @@ def search(query, top_k=None):
         results = retrieve(query, top_k=top_k or settings.RAG_TOP_K)
     except KnowledgeError as exc:
         raise build_error(
-            messages["searchUnavailable"], HttpStatus.badGateway, exc
+            messages["searchUnavailable"], HttpStatus.serviceUnavailable, exc
         ) from exc
 
     data = []
