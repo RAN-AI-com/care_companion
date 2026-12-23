@@ -63,7 +63,7 @@ REST_FRAMEWORK = {
 
 # --- OpenAI (Chat + Embeddings) ---
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
-OPENAI_MODEL = "gpt-5-mini"
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-5.4-mini")
 OPENAI_MAX_TOKENS = 4000
 OPENAI_REASONING_EFFORT = "low"
 
