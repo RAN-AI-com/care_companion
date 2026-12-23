@@ -10,7 +10,8 @@ PLACEHOLDERS = {
 
 
 def fill(body, values):
-    text = body
+    # The portal saves Windows line breaks, which _unwrap would turn into spaces.
+    text = body.replace("\r\n", "\n")
 
     for placeholder, field in PLACEHOLDERS.items():
         value = (values.get(field) or "").strip()
